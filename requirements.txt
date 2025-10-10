@@ -1,0 +1,8 @@
+pyrogram==2.1.22
+tgcrypto
+flask
+aiohttp
+tqdm
+beautifulsoup4
+fake-useragent
+aiodns
