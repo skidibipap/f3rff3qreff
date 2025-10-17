@@ -1,4 +1,5 @@
 import aiohttp
+import os
 from fake_useragent import UserAgent
 
 ua = UserAgent()
@@ -56,5 +57,15 @@ def get_download_headers() -> dict:
 async def get_session() -> aiohttp.ClientSession:
     """
     Membuat dan mengembalikan aiohttp.ClientSession.
+    Otomatis pakai proxy jika ENV PROXY_VIDEO_DOWNLOADER diisi dan PROXY_USE=true/default.
+    Untuk matikan proxy, set PROXY_USE ke false (apapun format proxy).
+    Akan print log proxy (aktif/tidak) setiap session baru.
     """
+    proxy = os.getenv("PROXY_VIDEO_DOWNLOADER")
+    use_proxy = os.getenv("PROXY_USE", "true").lower() in ["1", "true", "yes", "on"]
+    if proxy and use_proxy:
+        print(f"[INFO] Proxy aktif: {proxy}")
+        return aiohttp.ClientSession(proxy=proxy)
+    else:
+        print("[INFO] Proxy tidak terpakai")
     return aiohttp.ClientSession()
